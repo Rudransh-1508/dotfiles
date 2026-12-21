@@ -34,7 +34,8 @@ rows = [
 ]
 
 [ui.sound]
-enabled = false
+# Chime when an agent finishes or needs input.
+enabled = true
 
 # Direct Cmd and arrow shortcuts for the common actions; the prefix stays as a
 # fallback. The guide's "§" prefix has no key on a US keyboard, so the prefix
