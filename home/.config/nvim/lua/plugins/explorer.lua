@@ -13,6 +13,46 @@ end
 local function skip_root(node)
   return not node or node:get_depth() == 1
 end
+
+-- VS Code explorer look: faint straight indent guides, chevrons on folders,
+-- a bold uppercase root header, and git letters (M/U/A/D) on the right.
+local function set_explorer_highlights()
+  local set = vim.api.nvim_set_hl
+  set(0, "NeoTreeIndentMarker", { fg = "#30333d" })
+  set(0, "NeoTreeExpander", { fg = "#8b919d" })
+  set(0, "NeoTreeRootName", { fg = "#abb2bf", bold = true })
+  set(0, "ExplorerTitle", { fg = "#8b919d", bg = "#1D1E27", bold = true })
+  -- VS Code Dark+ git decoration colors.
+  set(0, "NeoTreeGitModified", { fg = "#e2c08d" })
+  set(0, "NeoTreeGitUntracked", { fg = "#73c991" })
+  set(0, "NeoTreeGitAdded", { fg = "#81b88b" })
+  set(0, "NeoTreeGitDeleted", { fg = "#c74e39" })
+  set(0, "NeoTreeGitRenamed", { fg = "#73c991" })
+  set(0, "NeoTreeGitConflict", { fg = "#e4676b" })
+  set(0, "NeoTreeGitIgnored", { fg = "#5c6370" })
+  set(0, "NeoTreeGitStaged", { fg = "#81b88b" })
+  set(0, "NeoTreeGitUnstaged", { fg = "#e2c08d" })
+end
+
+-- Row layout, like VS Code: one guide per ancestor folder, then a 2-cell
+-- chevron slot (blank for files so icons line up), then icon and name.
+-- Guides run the full height of each open folder, without └ corners.
+local function vscode_indent(config, node)
+  local level = node.level
+  if level == 0 then
+    return { text = string.rep(" ", config.padding or 1) }
+  end
+  local parts = { { text = string.rep(" ", config.padding or 1) } }
+  for _ = 1, level - 1 do
+    table.insert(parts, { text = "│ ", highlight = "NeoTreeIndentMarker", no_next_padding = true })
+  end
+  local chevron = "  "
+  if node.type == "directory" then
+    chevron = (node:is_expanded() and config.expander_expanded or config.expander_collapsed) .. " "
+  end
+  table.insert(parts, { text = chevron, highlight = "NeoTreeExpander", no_next_padding = true })
+  return parts
+end
 local function on_single_click(state)
   local node = state.tree:get_node()
   if skip_root(node) then
@@ -90,9 +130,11 @@ return {
     "nvim-neo-tree/neo-tree.nvim",
     init = function()
       preview.setup()
+      set_explorer_highlights()
       vim.api.nvim_create_autocmd("ColorScheme", {
         callback = function()
           hl_defined = {}
+          set_explorer_highlights()
         end,
       })
       vim.api.nvim_create_autocmd("FileType", {
@@ -106,7 +148,26 @@ return {
       })
     end,
     opts = {
+      sort_case_insensitive = true,
       default_component_configs = {
+        indent = {
+          padding = 1,
+          expander_collapsed = "\u{eab6}", -- codicon chevron-right
+          expander_expanded = "\u{eab4}", -- codicon chevron-down
+        },
+        git_status = {
+          symbols = {
+            added = "A",
+            deleted = "D",
+            modified = "M",
+            renamed = "R",
+            untracked = "U",
+            ignored = "",
+            unstaged = "",
+            staged = "",
+            conflict = "!",
+          },
+        },
         icon = {
           folder_closed = folders.folder_closed,
           folder_open = folders.folder_open,
@@ -134,6 +195,10 @@ return {
       filesystem = {
         hijack_netrw_behavior = "open_default",
         follow_current_file = { enabled = true },
+        -- Compact folders: a chain of single-folder dirs shows as a/b/c.
+        group_empty_dirs = true,
+        -- Refresh as soon as files change on disk (agents write files).
+        use_libuv_file_watcher = true,
         filtered_items = {
           visible = true,
           hide_dotfiles = false,
@@ -142,9 +207,17 @@ return {
           never_show = { ".git", ".DS_Store" },
         },
         components = {
+          indent = vscode_indent,
+          -- Root row is a section header: no folder icon.
+          icon = function(config, node, state)
+            if node:get_depth() == 1 then
+              return { text = "" }
+            end
+            return require("neo-tree.sources.common.components").icon(config, node, state)
+          end,
           name = function(config, node, state)
             if node:get_depth() == 1 then
-              node.name = vim.fn.fnamemodify(node.path, ":t")
+              node.name = vim.fn.fnamemodify(node.path, ":t"):upper()
             end
             return require("neo-tree.sources.common.components").name(config, node, state)
           end,
