@@ -1,3 +1,19 @@
+-- macOS editing keys, like VS Code. Without these an unmapped Cmd key falls
+-- back to the bare letter: Cmd+C on a selection ran `c` and deleted it.
+-- Cmd+V stays with the terminal, which pastes into Neovim.
+local map = vim.keymap.set
+map("x", "<D-c>", '"+y', { desc = "Copy" })
+map("n", "<D-c>", '"+yy', { desc = "Copy Line" })
+map("x", "<D-x>", '"+d', { desc = "Cut" })
+map("n", "<D-x>", '"+dd', { desc = "Cut Line" })
+map({ "n", "x" }, "<D-a>", "<Esc>ggVG", { desc = "Select All" })
+map("i", "<D-a>", "<Esc>ggVG", { desc = "Select All" })
+map("n", "<D-z>", "u", { desc = "Undo" })
+map("i", "<D-z>", "<C-o>u", { desc = "Undo" })
+map("n", "<D-S-z>", "<C-r>", { desc = "Redo" })
+map("i", "<D-S-z>", "<C-o><C-r>", { desc = "Redo" })
+map({ "n", "i", "x" }, "<D-s>", "<cmd>w<cr><esc>", { desc = "Save" })
+
 -- Git branch picker. Bare `c` stays the change operator (cw/cc/ciw).
 vim.keymap.set("n", "<leader>gc", function()
   Snacks.picker.git_branches()

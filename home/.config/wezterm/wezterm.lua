@@ -35,6 +35,19 @@ config.keys = {}
 for _, key in ipairs({ { "t", "CMD" }, { "w", "CMD" }, { "k", "CMD" }, { "e", "CMD" }, { "g", "CMD|SHIFT" }, { "d", "CMD" }, { "d", "CMD|SHIFT" } }) do
 	table.insert(config.keys, { key = key[1], mods = key[2], action = wezterm.action.DisableDefaultAssignment })
 end
+-- Cmd+C copies a terminal selection; with none, it reaches Neovim, which
+-- copies its own selection (Ghostty behaves the same way by default).
+table.insert(config.keys, {
+	key = "c",
+	mods = "CMD",
+	action = wezterm.action_callback(function(window, pane)
+		if window:get_selection_text_for_pane(pane) ~= "" then
+			window:perform_action(wezterm.action.CopyTo("Clipboard"), pane)
+		else
+			window:perform_action(wezterm.action.SendKey({ key = "c", mods = "CMD" }), pane)
+		end
+	end),
+})
 
 -- Dim unfocused windows so the focused one is obvious at a glance.
 local UNFOCUSED_FOREGROUND_TEXT_HSB = { hue = 1.0, saturation = 0.25, brightness = 0.45 }

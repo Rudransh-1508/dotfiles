@@ -38,6 +38,11 @@ keybind = super+e=unbind
 keybind = super+shift+g=unbind
 keybind = super+d=unbind
 keybind = super+shift+d=unbind
+# Select all, undo, and redo act on the file in Neovim, not on the terminal.
+# Cmd+C still copies a terminal selection and otherwise passes through.
+keybind = super+a=unbind
+keybind = super+z=unbind
+keybind = super+shift+z=unbind
 
 # Both Option keys send Alt, as in the Datalumina guide.
 macos-option-as-alt = true
