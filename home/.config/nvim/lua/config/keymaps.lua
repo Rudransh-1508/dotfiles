@@ -13,6 +13,13 @@ map("i", "<D-z>", "<C-o>u", { desc = "Undo" })
 map("n", "<D-S-z>", "<C-r>", { desc = "Redo" })
 map("i", "<D-S-z>", "<C-o><C-r>", { desc = "Redo" })
 map({ "n", "i", "x" }, "<D-s>", "<cmd>w<cr><esc>", { desc = "Save" })
+-- VS Code: Cmd+Shift+V opens the Markdown preview (live, in the browser).
+-- Mapped everywhere so other files don't fall back to `V`; there it does nothing.
+map({ "n", "i", "x" }, "<D-S-v>", function()
+  if vim.bo.filetype == "markdown" then
+    vim.cmd("MarkdownPreviewToggle")
+  end
+end, { desc = "Markdown Preview" })
 
 -- Git branch picker. Bare `c` stays the change operator (cw/cc/ciw).
 vim.keymap.set("n", "<leader>gc", function()

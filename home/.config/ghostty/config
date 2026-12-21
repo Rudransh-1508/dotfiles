@@ -43,6 +43,8 @@ keybind = super+shift+d=unbind
 keybind = super+a=unbind
 keybind = super+z=unbind
 keybind = super+shift+z=unbind
+# Cmd+Shift+V opens the Markdown preview in Neovim, as in VS Code.
+keybind = super+shift+v=unbind
 
 # Both Option keys send Alt, as in the Datalumina guide.
 macos-option-as-alt = true
