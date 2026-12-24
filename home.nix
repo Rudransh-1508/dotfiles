@@ -16,6 +16,7 @@ in
     jq        # json on the command line
     neovim
     imagemagick # lets Neovim show jpg, gif, webp, and other non-png images
+    ghostscript # lets Neovim show pdf pages
   ];
   home.sessionVariables = {
     EDITOR = "nvim";

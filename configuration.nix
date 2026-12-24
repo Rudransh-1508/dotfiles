@@ -41,6 +41,7 @@
     # Declared so cleanup = "zap" does not try to untap them.
     taps = [
       "anthropics/tap"
+      "charmbracelet/tap"
       "xcodesorg/made"
     ];
     # Preserved from this machine's pre-existing Homebrew state, plus the
@@ -52,6 +53,7 @@
       "at-spi2-core"
       "awscli"
       "bat"
+      "block-goose-cli"
       "brotli"
       "c-ares"
       "ca-certificates"
@@ -61,6 +63,8 @@
       "cmake"
       "cocoapods"
       "code-server"
+      "cppcheck"
+      "charmbracelet/tap/crush"
       "curl"
       "dbus"
       "docker"
@@ -164,6 +168,7 @@
       "node"
       "node@22"
       "npth"
+      "ns-3"
       "nspr"
       "nss"
       "openjdk"
@@ -205,6 +210,7 @@
       "xcodes"
       "xorgproto"
       "xz"
+      "yt-dlp"
       "yyjson"
       "z3"
       "zoxide"
@@ -220,6 +226,7 @@
       "gcloud-cli"
       "ghostty"
       "ngrok"
+      "visual-studio-code"
       "wezterm"
     ];
   };
