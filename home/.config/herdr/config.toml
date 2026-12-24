@@ -37,6 +37,10 @@ rows = [
 # Chime when an agent finishes or needs input.
 enabled = true
 
+# Pass Kitty graphics through to Ghostty, so Neovim can show images.
+[experimental]
+kitty_graphics = true
+
 # Direct Cmd and arrow shortcuts for the common actions; the prefix stays as a
 # fallback. The guide's "§" prefix has no key on a US keyboard, so the prefix
 # keeps Herdr's default ctrl+b. The terminals unbind these Cmd keys so they

@@ -15,6 +15,7 @@ in
     fzf       # fuzzy finder
     jq        # json on the command line
     neovim
+    imagemagick # lets Neovim show jpg, gif, webp, and other non-png images
   ];
   home.sessionVariables = {
     EDITOR = "nvim";
